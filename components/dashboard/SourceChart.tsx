@@ -50,7 +50,7 @@ export default function SourceChart() {
                   paddingAngle={5}
                   dataKey="value"
                   label={({ name, percent }) =>
-                    `${name} ${(percent * 100).toFixed(0)}%`
+                    `${name} ${((percent ?? 0) * 100).toFixed(0)}%`
                   }
                 >
                   {chartData.map((entry, index) => (
@@ -61,7 +61,7 @@ export default function SourceChart() {
                   ))}
                 </Pie>
                 <Tooltip
-                  formatter={(value: number) => [`${value} leads`, "Count"]}
+                  formatter={(value) => [`${Number(value ?? 0)} leads`, "Count"]}
                 />
                 <Legend />
               </PieChart>

@@ -44,6 +44,7 @@ export default function PasswordForm() {
       SettingsService.changePassword({
         current_password: data.current_password,
         new_password: data.new_password,
+        confirm_password: data.confirm_password,
       }),
     onSuccess: () => {
       toast.success("Password changed successfully");

@@ -10,6 +10,12 @@ import {
   Settings,
   LogOut,
   BrainCircuit,
+  Upload,
+  Bell,
+  ShieldCheck,
+  Plug,
+  BookOpen,
+  MessageSquare,
 } from "lucide-react";
 import { useAuthStore } from "@/store/auth-store";
 
@@ -21,7 +27,13 @@ export default function Sidebar() {
   const navigation = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     { name: "Leads", href: "/dashboard/leads", icon: Users },
+    { name: "CSV Import", href: "/dashboard/import", icon: Upload },
     { name: "Analytics", href: "/dashboard/analytics", icon: BarChart3 },
+    { name: "Notifications", href: "/dashboard/notifications", icon: Bell },
+    { name: "Audit Logs", href: "/dashboard/audit-logs", icon: ShieldCheck },
+    { name: "Integrations", href: "/dashboard/integrations", icon: Plug },
+    { name: "Knowledge Base", href: "/dashboard/knowledge-base", icon: BookOpen },
+    { name: "Widget", href: "/dashboard/widget", icon: MessageSquare },
     { name: "Settings", href: "/dashboard/settings", icon: Settings },
   ];
 

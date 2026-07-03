@@ -23,6 +23,7 @@ export interface Lead {
   lead_score: number;
   ai_category: string | null;
   ai_reason: string | null;
+  ai_summary: string | null;
   email_subject: string | null;
   email_body: string | null;
   notes: string | null;

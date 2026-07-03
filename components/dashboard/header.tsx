@@ -1,6 +1,7 @@
 "use client";
 
 import { Bell, Search, Sun, Moon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -15,12 +16,20 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuthStore } from "@/store/auth-store";
 import { useRouter } from "next/navigation";
+import { PlatformService } from "@/services/platform.service";
 
 export default function Header() {
   const { setTheme, theme } = useTheme();
   const user = useAuthStore((state) => state.user);
   const clearAuth = useAuthStore((state) => state.clearAuth);
   const router = useRouter();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    PlatformService.getUnreadCount()
+      .then(setUnreadCount)
+      .catch(() => setUnreadCount(0));
+  }, []);
 
   const handleLogout = () => {
     clearAuth();
@@ -62,9 +71,18 @@ export default function Header() {
           <span className="sr-only">Toggle theme</span>
         </Button>
 
-        <Button variant="ghost" size="icon" className="relative text-muted-foreground">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="relative text-muted-foreground"
+          onClick={() => router.push("/dashboard/notifications")}
+        >
           <Bell className="h-5 w-5" />
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-destructive"></span>
+          {unreadCount > 0 ? (
+            <span className="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-destructive-foreground">
+              {unreadCount > 9 ? "9+" : unreadCount}
+            </span>
+          ) : null}
         </Button>
 
         <DropdownMenu>
